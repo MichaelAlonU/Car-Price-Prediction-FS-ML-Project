@@ -1,5 +1,5 @@
 import pandas as pd
-import joblib
+import joblib, os
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.preprocessing import LabelEncoder
 
@@ -7,6 +7,9 @@ CSV_PATH = 'cars_600.csv'
 MODEL_PATH = 'our_prediction.joblib'
 
 def train_model():
+    if not os.path.exists(CSV_PATH):
+        raise FileNotFoundError('cars_600.csv not found')
+
     df = pd.read_csv(CSV_PATH)
 
     brand_encoder = LabelEncoder()

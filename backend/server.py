@@ -11,7 +11,11 @@ CSV_PATH = 'cars_600.csv'
 MODEL_PATH = 'our_prediction.joblib'
 
 if not os.path.exists(MODEL_PATH):
-    train_model()
+    try:
+        train_model()
+    except FileNotFoundError as e:
+        print(f'[FATAL] {e}')
+        exit(1)
 
 data = joblib.load(MODEL_PATH)
 model = data['model']
@@ -78,7 +82,7 @@ def learn():
     if user_price <= 0:
         return jsonify({'error': 'Invalid price'}), 400
 
-    # חיזוי נוכחי
+    # current prediction..
     brand_enc = brand_encoder.transform([d['brand']])[0]
     model_enc = model_encoder.transform([d['model']])[0]
 
@@ -108,7 +112,11 @@ def learn():
 @app.route('/retrain', methods=['POST'])
 def retrain():
     global model, brand_encoder, model_encoder
-    train_model()
+    try:
+        train_model()
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
     data = joblib.load(MODEL_PATH)
     model = data['model']
     brand_encoder = data['brand_encoder']
@@ -117,4 +125,8 @@ def retrain():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    host = os.environ.get('FLASK_HOST', '127.0.0.1')
+    port = int(os.environ.get('FLASK_PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'true').lower() == 'true'
+    app.run(host=host, port=port, debug=debug)
+

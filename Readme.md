@@ -21,26 +21,33 @@ The system allows users to **predict**, **correct**, and **continuously improve*
 - 🌐 REST API built with Flask
 - 💻 Frontend with HTML, CSS (futuristic UI), and Axios
 - 📁 CSV-based dataset (easy to inspect and extend)
+- 🔁 One-click model retraining 
+- 🐳 Fully Containerized using Docker & Docker Compose 
+- 🌐 Nginx Integration for frontend serving
 
 ---
 
 ## 🗂 Project Structure
 
 ```
-car-price-predictor/
+Cars AI PP/
+│
+├── docker-compose.yml         # Docker Compose configuration
+├── Readme.md                  # Project documentation
 │
 ├── backend/
-│   ├── app.py              # Flask server
-│   ├── train.py            # ML training logic
-│   ├── cars_600.csv        # Dataset
-│   ├── our_prediction.joblib
-│   └── requirements.txt
-│
+│   ├── server.py              # Flask server
+│   ├── train.py               # ML training logic
+│   ├── cars_600.csv           # Dataset (600 car samples)
+│   ├── our_prediction.joblib  # Trained model
+│   ├── requirements.txt       # Python dependencies
+│   ├── Dockerfile             # Docker container setup
+│   └── __pycache__/           # Python cache files
+│   
 ├── frontend/
-│   ├── index.html
-│   ├── style.css
-│
-└── README.md
+│   ├── index.html             # Main HTML page
+│   ├── style.css              # Styling
+│   └── Dockerfile             # Docker container setup
 ```
 
 ---
@@ -115,6 +122,21 @@ POST /retrain
 
 ## 🚀 Getting Started
 
+🐳 Quick Start with Docker
+The easiest way to run the full stack (Frontend & Backend) is using Docker Compose:
+
+### 1. Clone the repo
+git clone https://github.com/MichaelAlonU/Car-Price-Prediction-FS-ML-Project.git
+
+### 2. Run with Docker
+docker-compose up --build
+
+The application will be available at:
+
+Frontend: http://localhost:80
+
+Backend API: http://localhost:5000
+
 ### 1️⃣ Clone the repository
 
 ```bash
@@ -160,8 +182,7 @@ All dropdowns are populated strictly from this data to ensure consistency.
 - Weighted averaging instead of row duplication
 - Model performance metrics
 - Database storage instead of CSV
-- Deployment (Docker / Cloud)
-
+[x] Deployment (Docker & Orchestration)
 ---
 
 ## Application view
